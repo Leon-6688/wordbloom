@@ -1,0 +1,117 @@
+/* Wordbloom's garden: cream soil, leaf green, sun yellow, petal pink.
+   System fonts only, so the page needs no network and no font files. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: #f7f2e3;
+  color: #3b2f23;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+#app { max-width: 1080px; margin: 0 auto; padding: 0 28px 32px; }
+#status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Top bar */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; padding: 12px 4px 10px;
+  border-bottom: 3px solid #2f7a3d;
+}
+.brand { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #2f7a3d; }
+.top-stats { display: flex; gap: 22px; align-items: center; font-size: 18px; }
+.top-stats b { color: #2f7a3d; }
+.petals { font-size: 20px; letter-spacing: 2px; }
+.petal.spent { filter: grayscale(1); opacity: 0.35; }
+
+/* Screens */
+.screen { padding: 18px 4px 0; }
+h1 { font-size: 44px; margin: 6px 0 2px; color: #2f7a3d; text-align: center; }
+h2 { font-size: 23px; margin: 12px 0 6px; color: #2f7a3d; }
+.tagline { font-size: 20px; text-align: center; margin: 2px 0 10px; }
+.label { font-size: 17px; font-weight: 700; color: #6b5a44; margin: 10px 0 8px; }
+.fineprint { text-align: center; color: #6b5a44; font-size: 15px; margin-top: 10px; }
+
+/* How-to panel */
+.howto {
+  background: #fffdf4; border: 2px solid #d9cfae; border-radius: 16px;
+  padding: 6px 24px 12px; box-shadow: 0 3px 0 #d9cfae;
+}
+.howto ol { font-size: 18px; line-height: 1.42; margin: 4px 0; padding-left: 26px; }
+.howto ol li { margin-bottom: 4px; }
+.controls { font-size: 17px; line-height: 1.45; }
+.twist {
+  font-size: 17px; line-height: 1.45; background: #fdf3c4;
+  border-left: 6px solid #f2b705; border-radius: 8px; padding: 8px 12px;
+}
+
+/* Tiles */
+.tiles { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+.tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 62px; height: 62px; font-size: 36px; font-weight: 800; color: #fff;
+  background: linear-gradient(180deg, #3d9a4d, #2f7a3d);
+  border-radius: 12px; box-shadow: 0 3px 0 #245c2e;
+}
+.tile.current { width: 72px; height: 72px; font-size: 42px; }
+.tile.typed { background: linear-gradient(180deg, #e8a13a, #c77f14); box-shadow: 0 3px 0 #8f5c0d; }
+.tile.empty { background: #e9e1c8; box-shadow: inset 0 0 0 2px #d9cfae; }
+
+/* Sun, vine, feedback */
+.sun {
+  text-align: center; font-size: 20px; font-weight: 700; color: #8a6100;
+  background: #fdf3c4; border-radius: 10px; padding: 8px; margin: 12px auto 4px;
+  max-width: 640px;
+}
+.vine { text-align: center; font-size: 18px; margin: 12px 0 4px; }
+.vine.big { font-size: 21px; }
+.vine-word {
+  display: inline-block; background: #e3f0d8; border: 1px solid #9dbb8a;
+  border-radius: 8px; padding: 3px 10px; font-weight: 700; color: #2f7a3d;
+}
+.vine-arrow { color: #9dbb8a; margin: 0 6px; font-weight: 800; }
+.feedback {
+  text-align: center; font-size: 20px; line-height: 1.45; min-height: 58px;
+  border-radius: 10px; padding: 10px 14px; margin: 12px auto; max-width: 860px;
+}
+.feedback.info { background: #e8f0fb; color: #274b7a; }
+.feedback.good { background: #dff0d8; color: #245c2e; }
+.feedback.bad { background: #fbe3e3; color: #8c2f2f; }
+.hint { text-align: center; font-size: 19px; color: #274b7a; margin: 4px 0; }
+
+/* Letter buttons and actions */
+.letter-row {
+  display: flex; flex-wrap: wrap; gap: 7px; justify-content: center;
+  max-width: 860px; margin: 10px auto;
+}
+button.letter {
+  width: 52px; height: 48px; font-size: 21px; font-weight: 700;
+  background: #fffdf4; border: 2px solid #c9bd97; border-radius: 9px;
+  color: #3b2f23; cursor: pointer;
+}
+button.letter:hover { background: #fdf3c4; border-color: #f2b705; }
+.actions { display: flex; gap: 12px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.action-button {
+  font-size: 19px; font-weight: 700; padding: 12px 22px; border-radius: 12px;
+  border: 2px solid #c9bd97; background: #fffdf4; color: #3b2f23; cursor: pointer;
+}
+.action-button:hover { background: #fdf3c4; }
+.action-button.plant { background: #2f7a3d; border-color: #245c2e; color: #fff; }
+.action-button.plant:hover { background: #3d9a4d; }
+.big-button {
+  display: block; margin: 14px auto 0; font-size: 22px; font-weight: 800;
+  padding: 13px 30px; border-radius: 14px; border: none; cursor: pointer;
+  background: #2f7a3d; color: #fff; box-shadow: 0 4px 0 #245c2e;
+}
+.big-button:hover { background: #3d9a4d; }
+
+/* End screen */
+.final-score { text-align: center; font-size: 26px; margin: 8px 0; }
+.final-score b { color: #2f7a3d; font-size: 32px; }
+.recap {
+  background: #fffdf4; border: 2px solid #d9cfae; border-radius: 16px;
+  padding: 6px 22px 14px; box-shadow: 0 3px 0 #d9cfae; margin-top: 14px;
+}
+.stats { text-align: center; font-size: 18px; }
+.word-zone, .guess-zone { margin-bottom: 6px; }
